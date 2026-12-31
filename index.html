@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080D1C">
+<title>Ribuan Mil, Satu Hati</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="flash" aria-hidden="true"></div>
+<nav id="dots" aria-label="Bagian"></nav>
+<main>
+
+<section id="s1">
+  <p class="script">Di suatu tempat, di bawah langit yang sama...</p>
+  <h1>Ada kejutan kecil yang menantimu.</h1>
+  <div id="env">
+    <div class="back"></div>
+    <div class="paper"><span class="script">Untukmu, selalu</span></div>
+    <div class="front"><h2>Surat Untukmu</h2><p>Dari seseorang yang merindukanmu.</p></div>
+    <div class="flap"></div>
+    <div class="seal">♥</div>
+  </div>
+  <button id="open" class="btn">Buka Suratku</button>
+</section>
+
+<section id="s2">
+  <h2 class="hny r">Selamat Tahun Baru <b>2027</b></h2>
+  <p class="script r">Untuk gadis yang membuat dunia<span id="nick">ku</span> lebih cerah.</p>
+  <p class="lead r" id="msg"></p>
+  <div id="count" class="r" aria-live="off"></div>
+  <button class="btn r" data-go="s3">Lanjutkan Cerita Kecil Kita</button>
+</section>
+
+<section id="s3">
+  <h2 class="r">Momen Kecil, Kenangan Besar</h2>
+  <p class="sub r">Jika aku bisa menyimpan beberapa momen selamanya, inilah yang akan kupilih.</p>
+  <div id="album"></div>
+</section>
+
+<section id="s4">
+  <h2 class="r">Andai Kamu Bisa Mendengarku Sekarang...</h2>
+  <p class="sub r">Pejamkan matamu sebentar. Ada yang ingin kusampaikan.</p>
+  <div id="player" class="glass r">
+    <div id="wave" aria-hidden="true"></div>
+    <div class="row">
+      <button id="vplay" class="round" aria-label="Putar pesan suara">▶</button>
+      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Posisi pesan suara">
+    </div>
+    <p id="time">0:00 / 0:00</p>
+    <p class="script">Pesan suara yang direkam dengan cinta. Hanya untukmu.</p>
+    <p id="vmiss" class="miss" hidden>Rekaman belum ada. Masukkan file <code>assets/audio/my-voice.mp3</code></p>
+  </div>
+</section>
+
+<section id="s5">
+  <h2 class="r">Hal yang Tak Selalu Kuucapkan...</h2>
+  <p class="sub r">Ada kata-kata yang lebih mudah ditulis saat datang langsung dari hati.</p>
+  <article id="letter" class="r"></article>
+  <button id="readall" class="btn ghost">Baca Suratnya</button>
+</section>
+
+<section id="s6">
+  <h2 class="r">Tahun Baru, Lebih Banyak Kenangan untuk Diukir.</h2>
+  <p class="sub r">Empat janji kecil yang ingin kubawa ke tahun berikutnya bersamamu.</p>
+  <div id="cards"></div>
+</section>
+
+<section id="s7">
+  <div id="vbox" class="r">
+    <video id="video" playsinline controls preload="metadata"></video>
+    <p id="nvideo" class="miss" hidden>Video kenangan belum ada. Masukkan file <code>assets/videos/our-moment.mp4</code></p>
+  </div>
+  <p class="script r">Sejauh apa pun jarak memisahkan kita...</p>
+  <p class="script r">Aku akan selalu menemukan jalan kembali kepadamu.</p>
+  <h2 class="r">Untuk satu tahun lagi mencintaimu.</h2>
+  <p class="big r">SELAMAT TAHUN BARU, SAYANGKU.</p>
+  <p class="r heart">❤️</p>
+  <p class="r">— Dari milikmu, <span class="sender"></span></p>
+  <button id="again" class="btn r">Putar Ulang Momen Kita</button>
+  <footer>Dibuat dengan cinta, melintasi setiap jarak.</footer>
+</section>
+</main>
+
+<div id="music">
+  <input id="vol" type="range" min="0" max="1" step="0.05" value="0.45" aria-label="Volume musik">
+  <button id="mbtn" class="round" aria-label="Putar musik" aria-pressed="false">♪</button>
+</div>
+<p id="toast" role="status"></p>
+<dialog id="box"><button aria-label="Tutup">×</button><img alt=""><p class="script"></p></dialog>
+<audio id="bgm" loop preload="metadata"></audio>
+<audio id="voice" preload="metadata"></audio>
+<script src="script.js"></script>
+</body>
+</html>
